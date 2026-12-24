@@ -1,0 +1,37 @@
+# DraftVM for Orca: copy into your repository's root as orca.yaml and commit it. Orca runs setup in each new worktree,
+# from that worktree's orca.yaml, and archive before it removes one, from the primary checkout's (Orca's orca.yaml
+# reference).
+#
+# Both run the hook installed outside any branch, at ~/.local/share/draftvm/orca/worktree-hook.sh (the plugin's README
+# installs it), never a copy in the repository that a branch could change; a developer without it gets DraftVM off.
+# The account token is the Keychain's or ~/.config/draftvm/token's (README): never export it, since the agent Orca
+# starts in the worktree inherits what setup's shell exports. DRAFTVM_API comes from your shell's profile.
+#
+# Split plane: Docker, Supabase, Testcontainers, Node and your backends stay on this machine or
+# your Linux worker. DraftVM runs only the iOS Simulator or Android device; setup forwards Metro and the backend ports
+# below to it through one `draftvm connect` supervisor, opened once they listen. A worktree with no iOS or Android
+# target leaves DraftVM off.
+#
+# Each worktree gets its own Metro port, 8100 to 8999 from its folder's name, stepped past the ports the repository's
+# other worktrees hold (the hook's metro_default): start Metro in the worktree on that port (setup's output and the
+# panel name it), or export RCT_METRO_PORT below to choose it. On iOS each app the device launches loads it, whatever
+# its port, unless a backend below takes 8081 (the README's Metro section). The device and the backend ports
+# are yours.
+#
+# wait-for-setup starts the agent once its device runs, so it starts with the DraftVM tools; setup waits up to the CLI's
+# boot bound. Remove the line to start the agent at once, and DraftVM's tools reach only agents started after setup.
+setupAgentStartupPolicy: wait-for-setup
+scripts:
+  setup: |
+    hook=$HOME/.local/share/draftvm/orca/worktree-hook.sh
+    if [ -f "$hook" ]; then
+      export DRAFTVM_DEVICE_TYPE="iPhone 17 Pro" DRAFTVM_DEVICE_RUNTIME="iOS 26.5"
+      # export RCT_METRO_PORT=8200
+      # export DRAFTVM_BACKEND_PORTS="3000 54321"
+      bash "$hook" setup
+    fi
+  # a failed archive keeps Orca from removing the worktree, so no session outlives it unseen; the error names the
+  # session. Adding `|| true` lets the removal go on, and the session then runs until you end it.
+  archive: |
+    hook=$HOME/.local/share/draftvm/orca/worktree-hook.sh
+    if [ -f "$hook" ]; then bash "$hook" archive; fi

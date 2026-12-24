@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "draftvm",
+  "name": "DraftVM",
+  "version": "0.1.0",
+  "description": "Attach a DraftVM cloud iOS Simulator or Android device to each worktree, tunnel Metro and your local backends to it, and take control in the browser.",
+  "author": { "name": "DraftVM" },
+  "license": "Apache-2.0",
+  "engines": { "orca": ">=1.4.248" },
+  "pluginApi": 1,
+  "main": "main.mjs",
+  "contributes": {
+    "panels": [{ "id": "draftvm", "title": "DraftVM", "icon": "cloud", "entry": "panel/index.html" }],
+    "hooks": [{ "event": "agent.launch.before" }],
+    "settings": [
+      { "key": "apiUrl", "title": "DraftVM API URL", "description": "https, or http to this machine alone.", "type": "string", "placeholder": "https://api.example.com" },
+      { "key": "cliPath", "title": "draftvm CLI", "description": "Its path when Orca's PATH does not reach it.", "type": "string", "default": "draftvm" },
+      { "key": "iosPin", "title": "iOS device", "description": "Type@Runtime, such as iPhone 17 Pro@iOS 26.5. Empty: the first iOS device your hosts offer with a free slot.", "type": "string" },
+      { "key": "androidPin", "title": "Android device", "description": "Type@Runtime, such as Pixel 9@Android 15. Empty: the first Android device your hosts offer with a free slot.", "type": "string" },
+      { "key": "backendPorts", "title": "Backend ports to tunnel", "description": "Besides Metro, the local ports the app on the device calls, such as 3000 54321. The backends stay on this machine.", "type": "string" }
+    ]
+  },
+  "capabilities": [{ "kind": "workspace:read" }, { "kind": "settings:own" }, { "kind": "secrets:own" }]
+}

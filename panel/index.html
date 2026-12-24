@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      /* Orca injects its design tokens as CSS custom properties */
+      body { margin: 0; padding: 12px; font: 13px system-ui, sans-serif; color: var(--orca-foreground, #ddd); background: var(--orca-background, transparent); }
+      h1 { font-size: 14px; margin: 0 0 8px; display: flex; gap: 8px; align-items: baseline; }
+      #status { font-weight: normal; color: var(--orca-muted-foreground, #999); }
+      #lines div, #tunnel { margin: 4px 0; overflow-wrap: anywhere; }
+      button { display: block; margin: 6px 0; padding: 6px 10px; border: 1px solid var(--orca-border, #555); border-radius: 6px;
+        background: var(--orca-secondary, #2a2a2a); color: inherit; font: inherit; cursor: pointer; }
+      button:disabled { opacity: 0.5; cursor: default; }
+      input { width: 100%; box-sizing: border-box; padding: 4px; font: inherit; }
+      #error { color: var(--orca-destructive, #f66); white-space: pre-wrap; }
+      #log { color: var(--orca-muted-foreground, #999); font: 11px ui-monospace, monospace; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>DraftVM <span id="status">off</span></h1>
+    <div id="lines"></div>
+    <div id="tunnel"></div>
+    <div id="metro" hidden>
+      <label for="metro-port">This worktree's Metro port (empty: the one shown, the worktree's own)</label>
+      <input id="metro-port" type="number" min="1024" max="65535" />
+    </div>
+    <div id="buttons"></div>
+    <p id="api" hidden>Set the DraftVM API URL in Orca's Settings, under this plugin.</p>
+    <div id="token" hidden>
+      <label for="token-input">DraftVM account token (sessions:read and sessions:write), kept in Orca's secrets</label>
+      <input id="token-input" type="password" autocomplete="off" />
+      <button id="save-token">Save token</button>
+    </div>
+    <p id="error"></p>
+    <pre id="log"></pre>
+    <script type="module" src="panel.mjs"></script>
+  </body>
+</html>
