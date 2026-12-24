@@ -1,7 +1,7 @@
 <p align="center">
-  <a href="https://draftvm.com"><img src="docs/images/draftvm.svg" height="64" alt="DraftVM"></a>
-  &nbsp;&nbsp;&nbsp;<strong>+</strong>&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/stablyai/orca"><img src="https://raw.githubusercontent.com/stablyai/orca/main/resources/icon.png" height="64" alt="Orca"></a>
+  <a href="https://draftvm.com"><img src="docs/images/draftvm-tile.svg" height="88" alt="DraftVM"></a>
+  <img src="docs/images/plus.svg" height="88" alt="plus">
+  <a href="https://github.com/stablyai/orca"><img src="https://raw.githubusercontent.com/stablyai/orca/main/resources/icon.png" height="88" alt="Orca"></a>
 </p>
 
 # DraftVM for Orca
